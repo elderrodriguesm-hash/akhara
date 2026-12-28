@@ -188,7 +188,8 @@ addEventListener('popstate',Volta.usa); for(const ev of ['pointerup','click','ke
    Coordenadas do mundo em blocos; x para a direita, y para baixo, z em pixels para cima. */
 const Mapa={pronto:false,TZ:24,
   prepara(){
-    const M=DADOS.mapa; Mapa.WL=M.WL; Mapa.cais=M.cais; Mapa.cais[0][3]=55.8; Mapa.cais[0][1]=48; Mapa.solidos=M.solidos.map(s=>s.length===4?{r:1,x0:s[0],y0:s[1],x1:s[2],y1:s[3]}:{r:0,x:s[0],y:s[1],d:s[2]});
+    const M=DADOS.mapa; /* o muro da viela abre no fim: por ali se vai ao Portão do Levante */
+    for(const q of M.solidos)if(q.length===4&&q[0]===58.6&&(q[1]===35.6||q[1]===35.2))q[3]=41; for(const o of M.itens)if(o.n==='muro_viela_l3')o.f=[[o.f[0][0],-9999,-9999]]; Mapa.WL=M.WL; Mapa.cais=M.cais; Mapa.cais[0][3]=55.8; Mapa.cais[0][1]=48; Mapa.solidos=M.solidos.map(s=>s.length===4?{r:1,x0:s[0],y0:s[1],x1:s[2],y1:s[3]}:{r:0,x:s[0],y:s[1],d:s[2]});
     Mundo.solidos(); Mapa.vizinhos(); Casa.prepara();
     const s=M.sombra,bin=atob(s.b),v=new Uint8Array(s.w*s.h); for(let i=0;i<v.length;i++) v[i]=(bin.charCodeAt(i>>3)>>(7-(i&7)))&1; Mapa.somb=Object.assign({},s,{v});
     Vista.prepara(); Mapa.pronto=true;
