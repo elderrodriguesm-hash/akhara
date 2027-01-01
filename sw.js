@@ -1,5 +1,5 @@
 /* AKHARA: guarda o jogo no aparelho para abrir sem internet. As cartas são guardadas pelo próprio jogo. */
-const C='akhara-jogo-cd653a3af7', NUC=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
+const C='akhara-jogo-93d1188536', NUC=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(NUC)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('akhara-jogo-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{ const r=e.request,u=new URL(r.url); if(r.method!=='GET'||u.origin!==location.origin||r.headers.has('range')||u.pathname.endsWith('.bin'))return;
